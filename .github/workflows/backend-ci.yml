@@ -312,7 +312,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: sprawler-backend-artifact
-          path: ${{env.WORKING_DIRECTORY}}/target
+          path: ${{env.WORKING_DIRECTORY}}/build/libs
 
       - name: Build Docker image
         run: |

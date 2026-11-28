@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 @Slf4j
 @RestController
@@ -17,6 +18,8 @@ import java.util.UUID;
 public class KafkaMessageController {
 
     private final KafkaProducerService producerService;
+
+    private static final Pattern VALID_TOPIC_NAME = Pattern.compile("[a-zA-Z0-9._-]{1,249}");
 
     @PostMapping("/send")
     public ResponseEntity<String> sendMessage(@RequestBody KafkaMessageDto message) {
@@ -42,15 +45,18 @@ public class KafkaMessageController {
             @PathVariable String topic,
             @RequestBody KafkaMessageDto message) {
         try {
+            if (!VALID_TOPIC_NAME.matcher(topic).matches()) {
+                return ResponseEntity.badRequest().body("Invalid topic name.");
+            }
             if (message.getId() == null) {
                 message.setId(UUID.randomUUID().toString());
             }
             if (message.getTimestamp() == null) {
                 message.setTimestamp(LocalDateTime.now());
             }
-            
+
             producerService.sendMessage(topic, message);
-            return ResponseEntity.ok("Message sent to topic '" + topic + "' with ID: " + message.getId());
+            return ResponseEntity.ok("Message sent to topic successfully.");
         } catch (Exception e) {
             log.error("Failed to send message to topic: {}", topic, e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
