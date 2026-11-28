@@ -212,7 +212,7 @@ jobs:
           ~/.m2/repository/com/sprawler/
 
       - name: Run PMD analysis
-        run: mvn --no-transfer-progress clean pmd:check
+        run: chmod +x gradlew && ./gradlew pmdMain pmdTest --no-daemon
 
       - name: Upload PMD analysis to Github Actions
         uses: jwgmeligmeyling/pmd-github-action@master
