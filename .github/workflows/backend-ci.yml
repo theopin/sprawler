@@ -46,6 +46,10 @@ jobs:
         run: |
           echo "WORKING_DIRECTORY=$(pwd)" >> $GITHUB_ENV
 
+      - name: Install Sprawler BOM
+        run: |
+          mvn -f ../bom/pom.xml clean install -DskipTests
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -174,9 +178,6 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
-
-      - name: Install Sprawler BOM
-        run: mvn -f ../bom/pom.xml clean install -DskipTests
 
       - name: Log Working Directory as Environment Variable
         run: |
