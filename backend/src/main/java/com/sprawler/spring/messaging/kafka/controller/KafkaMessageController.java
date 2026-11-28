@@ -29,7 +29,7 @@ public class KafkaMessageController {
             }
             
             producerService.sendMessageToDefaultTopic(message);
-            return ResponseEntity.ok("Message sent successfully with ID: " + message.getId());
+            return ResponseEntity.ok("Message sent successfully");
         } catch (Exception e) {
             log.error("Failed to send message", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
