@@ -28,6 +28,19 @@ dependencyManagement {
     }
 }
 
+pmd {
+    toolVersion = '7.13.0'
+    consoleOutput = true
+    ignoreFailures = false
+}
+
+checkstyle {
+    toolVersion = '10.21.4'
+    configFile = file("$rootDir/src/main/resources/checkstyle.xml")
+    ignoreFailures = false
+    showViolations = true
+}
+
 dependencies {
     // Spring Boot Starters
     implementation 'org.springframework.boot:spring-boot-starter-web'

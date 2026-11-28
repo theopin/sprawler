@@ -72,7 +72,7 @@ jobs:
           ~/.m2/repository/com/sprawler/
 
       - name: Build Backend with Gradle
-        run: chmod +x gradlew && ./gradlew clean build -x test --no-daemon
+        run: chmod +x gradlew && ./gradlew clean assemble --no-daemon
 
       - name: Upload built artifact for future usage
         uses: actions/upload-artifact@v4.3.3
@@ -115,7 +115,7 @@ jobs:
           ~/.m2/repository/com/sprawler/
 
       - name: Run Junit tests and generate Jacoco Report
-        run: mvn --no-transfer-progress clean test jacoco:report
+        run: chmod +x gradlew && ./gradlew test jacocoTestReport --no-daemon
 
       - name: Archive Test Results
         uses: actions/upload-artifact@v4.3.3
@@ -172,8 +172,7 @@ jobs:
 
       - name: Build with Gradle
         run: |
-          chmod +x gradlew
-          ./gradlew clean build -x test --no-daemon
+          chmod +x gradlew && ./gradlew pmdMain pmdTest --no-daemon
 
       - name: Analyze with CodeQL
         uses: github/codeql-action/analyze@v3
@@ -255,7 +254,7 @@ jobs:
           ~/.m2/repository/com/sprawler/
 
       - name: Run Checkstyle analysis
-        run: ./gradlew checkstyleMain checkstyleTest --no-daemon
+        run: chmod +x gradlew && ./gradlew checkstyleMain checkstyleTest --no-daemon
 
       - name: Upload Checkstyle analysis to Github Actions
         uses: jwgmeligmeyling/checkstyle-github-action@master
