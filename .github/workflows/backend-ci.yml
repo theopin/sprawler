@@ -175,6 +175,9 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Install Sprawler BOM
+        run: mvn -f ../bom/pom.xml clean install -DskipTests
+
       - name: Log Working Directory as Environment Variable
         run: |
           echo "WORKING_DIRECTORY=$(pwd)" >> $GITHUB_ENV
