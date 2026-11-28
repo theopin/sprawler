@@ -33,7 +33,7 @@ public class KafkaMessageController {
         } catch (Exception e) {
             log.error("Failed to send message", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("Failed to send message: " + e.getMessage());
+                .body("Failed to send message.");
         }
     }
 
@@ -54,7 +54,7 @@ public class KafkaMessageController {
         } catch (Exception e) {
             log.error("Failed to send message to topic: {}", topic, e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body("Failed to send message: " + e.getMessage());
+                .body("Failed to send message.");
         }
     }
 
