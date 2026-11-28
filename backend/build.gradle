@@ -4,6 +4,8 @@ plugins {
     id 'org.springframework.boot' version '3.5.15'
     id 'io.spring.dependency-management' version '1.1.6'
     id 'jacoco'
+    id 'checkstyle'
+    id 'pmd'
 }
 
 group = 'com.sprawler'
@@ -26,6 +28,19 @@ dependencyManagement {
     }
 }
 
+pmd {
+    toolVersion = '7.13.0'
+    consoleOutput = true
+    ignoreFailures = false
+}
+
+checkstyle {
+    toolVersion = '10.21.4'
+    configFile = file("$rootDir/src/main/resources/checkstyle.xml")
+    ignoreFailures = false
+    showViolations = true
+}
+
 dependencies {
     // Spring Boot Starters
     implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -38,6 +53,7 @@ dependencies {
 
     // Spring Framework
     implementation 'org.springframework:spring-jms'
+    implementation 'org.springframework.kafka:spring-kafka'
 
     // Database
     runtimeOnly 'com.h2database:h2'
@@ -52,10 +68,7 @@ dependencies {
     // Security & JWT
     implementation 'com.nimbusds:nimbus-jose-jwt'
     implementation 'com.nimbusds:oauth2-oidc-sdk'
-    implementation('com.auth0:java-jwt') {
-        exclude group: 'com.fasterxml.jackson.core', module: 'jackson-core'
-        exclude group: 'com.fasterxml.jackson.core', module: 'jackson-databind'
-    }
+    implementation 'com.auth0:java-jwt'
 
     // Apache Commons
     implementation 'org.apache.commons:commons-lang3'
@@ -69,6 +82,7 @@ dependencies {
 
     // Testing
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

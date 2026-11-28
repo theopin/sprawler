@@ -22,9 +22,9 @@ public class PdfController {
     @GetMapping("/simple")
     public ResponseEntity<String> generateSimplePdf(
             @RequestParam(value = "content", defaultValue = "Hello, OpenPDF!") String content) {
-        try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
+        try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream(); Document document = new Document()) {
             LOGGER.info("Creating simple pdf");
-            Document document = new Document();
+
             PdfWriter.getInstance(document, outputStream);
 
             document.open();
