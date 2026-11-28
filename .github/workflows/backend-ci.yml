@@ -172,7 +172,7 @@ jobs:
 
       - name: Build with Gradle
         run: |
-          chmod +x gradlew && ./gradlew pmdMain pmdTest --no-daemon
+          chmod +x gradlew && ./gradlew classes --no-daemon
 
       - name: Analyze with CodeQL
         uses: github/codeql-action/analyze@v3

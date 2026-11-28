@@ -2,6 +2,7 @@ package com.sprawler.common.validators.nric;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
+import java.util.Locale;
 
 public class NricValidator implements ConstraintValidator<ValidNric, String> {
     @Override
@@ -9,7 +10,7 @@ public class NricValidator implements ConstraintValidator<ValidNric, String> {
         if (nric == null || !nric.matches("^[STFG]\\d{7}[A-Z]$")) {
             return false;
         }
-        char[] icArray = nric.toUpperCase().toCharArray();
+        char[] icArray = nric.toUpperCase(Locale.ROOT).toCharArray();
         int[] weights = {2, 7, 6, 5, 4, 3, 2};
         int offset = (icArray[0] == 'T' || icArray[0] == 'G') ? 4 : 0;
         int sum = 0;
