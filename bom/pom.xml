@@ -19,7 +19,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- Dependencies versions -->
-        <netty.version>4.2.18.Final</netty.version>
+        <netty.version>4.2.21.Final</netty.version>
+        <jackson.version>2.21.9</jackson.version>
         <spring-boot.version>3.5.16</spring-boot.version>
         <oauth2-oidc.version>11.37.2</oauth2-oidc.version>
         <java-jwt.version>4.5.0</java-jwt.version>
