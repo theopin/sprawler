@@ -1,7 +1,6 @@
 package com.sprawler.spring.messaging.kafka.controller;
 
 import com.sprawler.spring.messaging.kafka.dto.KafkaMessageDto;
-import com.sprawler.spring.messaging.kafka.service.KafkaProducerService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
